@@ -1,0 +1,18 @@
+# Environnement Python
+venv/
+.env
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Données lourdes
+data/
+models/
+
+# Fichiers Excel / datasets
+*.xlsx
+
+# Modèles sérialisés
+*.pkl
+*.parquet
