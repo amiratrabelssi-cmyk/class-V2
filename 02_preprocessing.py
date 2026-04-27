@@ -38,8 +38,12 @@ def charger_commentaires(filepath):
     filepath = Path(filepath)
     print(f"[1/6] Chargement de {filepath.name}")
 
-    if filepath.suffix == ".csv":
-        df = pd.read_csv(filepath, sep=";")
+    if filepath.suffix == ".json":
+        df = pd.read_json(filepath)
+        df = df.explode("commentaires")
+        comments_df = pd.json_normalize(df["commentaires"])
+        df = pd.concat([df.drop(columns=["commentaires"]), comments_df], axis=1)
+
         return _normaliser_colonnes(df)
 
     if filepath.suffix == ".parquet":
